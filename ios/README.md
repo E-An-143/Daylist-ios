@@ -1,5 +1,4 @@
-# Daylist（待办）iOS 26 原生版构建与安装指南
-
+# Daylist（待办）iOS 26 原生版
 本目录包含 **Daylist（待办）** 的纯本地 iOS 26 原生 SwiftUI 工程（基于 **XcodeGen** 描述，无需在 Windows 上本地运行 Xcode）。
 
 ## 目录结构
