@@ -1,0 +1,115 @@
+name: Daylist
+options:
+  bundleIdPrefix: com.daylist
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+
+targets:
+  Daylist:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: Daylist
+    settings:
+      base:
+        PRODUCT_NAME: Daylist
+        PRODUCT_BUNDLE_IDENTIFIER: com.daylist.ios
+        INFOPLIST_FILE: Daylist/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: Daylist/Daylist.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.daylist.ios
+    dependencies:
+      - target: DaylistWidget
+        embed: true
+        codeSign: true
+
+  DaylistCore:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: Daylist
+    settings:
+      base:
+        PRODUCT_NAME: Daylist
+        PRODUCT_BUNDLE_IDENTIFIER: com.daylist.ios
+        INFOPLIST_FILE: Daylist/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  DaylistWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: DaylistWidget
+    settings:
+      base:
+        PRODUCT_NAME: DaylistWidget
+        PRODUCT_BUNDLE_IDENTIFIER: com.daylist.ios.widget
+        INFOPLIST_FILE: DaylistWidget/Info.plist
+        SKIP_INSTALL: YES
+    entitlements:
+      path: DaylistWidget/DaylistWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.daylist.ios
+
+  DaylistTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DaylistTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.daylist.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Daylist
+
+schemes:
+  Daylist:
+    build:
+      targets:
+        Daylist: all
+        DaylistWidget: [run, archive]
+        DaylistTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - DaylistTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+  DaylistCore:
+    build:
+      targets:
+        DaylistCore: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
