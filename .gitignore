@@ -1,0 +1,17 @@
+# Xcode & build outputs
+ios/Daylist.xcodeproj/
+ios/build/
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS / Windows metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.xcuserdata
+xcuserdata/
+.swiftpm/
